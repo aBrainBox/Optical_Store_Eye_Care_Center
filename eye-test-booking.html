@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Eye Test - OpticVibe</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Specific Styles for Multi-step form */
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        .step-indicator::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--glass-border);
+            z-index: -1;
+            transform: translateY(-50%);
+        }
+        .step {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--color-bg-card);
+            border: 2px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--color-text-muted);
+            transition: all var(--transition-fast);
+        }
+        .step.active {
+            background: var(--color-primary);
+            border-color: var(--color-primary);
+            color: white;
+            box-shadow: var(--shadow-glow);
+        }
+        .step.completed {
+            background: var(--color-success);
+            border-color: var(--color-success);
+            color: white;
+        }
+        .form-section {
+            display: none;
+            animation: fadeUp 0.4s ease-out forwards;
+        }
+        .form-section.active {
+            display: block;
+        }
+        .selection-card {
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        .selection-card:hover {
+            border-color: var(--color-primary-alpha);
+        }
+        .selection-card.selected {
+            border-color: var(--color-primary);
+            background: var(--color-primary-alpha);
+        }
+        /* Custom Radio/Checkbox */
+        .custom-radio {
+            position: relative;
+        }
+        .custom-radio input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+        /* Calendar UI */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+            text-align: center;
+        }
+        .calendar-day {
+            padding: 0.5rem;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: background var(--transition-fast);
+        }
+        .calendar-day:hover:not(.disabled) {
+            background: var(--color-primary-alpha);
+        }
+        .calendar-day.disabled {
+            color: var(--color-border);
+            cursor: not-allowed;
+        }
+        .calendar-day.selected {
+            background: var(--color-primary);
+            color: white;
+        }
+        .time-slot {
+            padding: 0.75rem;
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        .time-slot:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+        .time-slot.selected {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+    </style>
+</head>
+<body class="bg-aurora text-body">
+    
+    <main class="content-relative" style="min-height: 100vh; padding: 4rem 0;">
+        <!-- 1. Hero -->
+        <section class="section" style="padding: 4rem 0;">
+            <div class="container text-center reveal-on-scroll">
+                <h1 class="text-h1 mb-4">Book Your Appointment</h1>
+                <p class="text-muted text-body-lg">Follow the steps below to schedule your premium eye care experience.</p>
+            </div>
+        </section>
+
+        <section class="section" style="padding-top: 0;">
+            <div class="container" style="max-width: 800px;">
+                <!-- 2. Booking Process (Progress Bar) -->
+                <div class="step-indicator reveal-on-scroll">
+                    <div class="step active" id="indicator-1">1</div>
+                    <div class="step" id="indicator-2">2</div>
+                    <div class="step" id="indicator-3">3</div>
+                    <div class="step" id="indicator-4">4</div>
+                    <div class="step" id="indicator-5"><i data-lucide="check" style="width: 20px; height: 20px;"></i></div>
+                </div>
+
+                <div class="glass-card" style="padding: 3rem;">
+                    
+                    <!-- 3. Doctor Selection (Step 1) -->
+                    <div class="form-section active" id="step-1">
+                        <h3 class="text-h3 mb-6">Select a Specialist</h3>
+                        <div class="grid grid-cols-2" style=" gap: 1.5rem;">
+                            <div class="glass-card selection-card custom-radio" style="padding: 1.5rem; text-align: center;">
+                                <input type="radio" name="doctor" value="dr-thorne" id="doc-1">
+                                <label for="doc-1" style="cursor: pointer; display: block; height: 100%;">
+                                    <img src="assets/images/Dr. Robert Thorne.png" alt="Dr. Robert Thorne" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin: 0 auto 1rem;">
+                                    <h4 class="font-bold">Dr. Robert Thorne</h4>
+                                    <p class="text-sm text-muted">Optometrist</p>
+                                </label>
+                            </div>
+                            <div class="glass-card selection-card custom-radio" style="padding: 1.5rem; text-align: center;">
+                                <input type="radio" name="doctor" value="dr-rostova" id="doc-2">
+                                <label for="doc-2" style="cursor: pointer; display: block; height: 100%;">
+                                    <img src="assets/images/Dr. Emily Thorne.png" alt="Dr. Emily Thorne" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin: 0 auto 1rem;">
+                                    <h4 class="font-bold">Dr. Emily Thorne</h4>
+                                    <p class="text-sm text-muted">Ophthalmologist</p>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="flex justify-center gap-4" style="margin-top: 3rem; flex-wrap: wrap;">
+                            <a href="index.html" class="btn btn-secondary"><i data-lucide="home"></i> Back to Home</a>
+                            <button class="btn btn-primary next-step" data-target="2">Next Step <i data-lucide="arrow-right"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- 4. Date Picker & 5. Time Slots (Step 2) -->
+                    <div class="form-section" id="step-2">
+                        <h3 class="text-h3 mb-6">Select Date & Time</h3>
+                        <div class="grid grid-cols-2" style=" gap: 3rem;">
+                            <div>
+                                <div class="flex justify-between items-center mb-4">
+                                    <button class="icon-btn" style="width: 30px; height: 30px;"><i data-lucide="chevron-left"></i></button>
+                                    <span class="font-bold">August 2026</span>
+                                    <button class="icon-btn" style="width: 30px; height: 30px;"><i data-lucide="chevron-right"></i></button>
+                                </div>
+                                <div class="calendar-grid text-sm text-muted mb-2 font-bold">
+                                    <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+                                </div>
+                                <div class="calendar-grid text-sm">
+                                    <div class="calendar-day disabled">26</div><div class="calendar-day disabled">27</div><div class="calendar-day disabled">28</div><div class="calendar-day disabled">29</div><div class="calendar-day disabled">30</div><div class="calendar-day disabled">31</div><div class="calendar-day disabled">1</div>
+                                    <div class="calendar-day disabled">2</div><div class="calendar-day disabled">3</div><div class="calendar-day disabled">4</div><div class="calendar-day">5</div><div class="calendar-day">6</div><div class="calendar-day">7</div><div class="calendar-day">8</div>
+                                    <div class="calendar-day">9</div><div class="calendar-day selected">10</div><div class="calendar-day">11</div><div class="calendar-day">12</div><div class="calendar-day">13</div><div class="calendar-day">14</div><div class="calendar-day">15</div>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-4">Available Slots</h4>
+                                <div class="grid grid-cols-2" style=" gap: 1rem;">
+                                    <div class="time-slot">09:00 AM</div>
+                                    <div class="time-slot">10:30 AM</div>
+                                    <div class="time-slot selected">11:00 AM</div>
+                                    <div class="time-slot">02:00 PM</div>
+                                    <div class="time-slot">03:30 PM</div>
+                                    <div class="time-slot">04:00 PM</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-center gap-4" style="margin-top: 3rem; flex-wrap: wrap;">
+                            <button class="btn btn-secondary prev-step" data-target="1"><i data-lucide="arrow-left"></i> Back</button>
+                            <button class="btn btn-primary next-step" data-target="3">Next Step <i data-lucide="arrow-right"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- 6. Patient Details (Step 3) -->
+                    <div class="form-section" id="step-3">
+                        <h3 class="text-h3 mb-6">Patient Details</h3>
+                        <div class="grid grid-cols-2" style=" gap: 1.5rem;">
+                            <div class="form-group">
+                                <input type="text" class="form-control" placeholder=" " id="fname">
+                                <label class="floating-label" for="fname">First Name</label>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" class="form-control" placeholder=" " id="lname">
+                                <label class="floating-label" for="lname">Last Name</label>
+                            </div>
+                            <div class="form-group" style="grid-column: span 2;">
+                                <input type="email" class="form-control" placeholder=" " id="email">
+                                <label class="floating-label" for="email">Email Address</label>
+                            </div>
+                            <div class="form-group" style="grid-column: span 2;">
+                                <input type="tel" class="form-control" placeholder=" " id="phone">
+                                <label class="floating-label" for="phone">Phone Number</label>
+                            </div>
+                            <div class="form-group" style="grid-column: span 2;">
+                                <textarea class="form-control" placeholder=" " id="notes" rows="3"></textarea>
+                                <label class="floating-label" for="notes">Special Requests / Symptoms</label>
+                            </div>
+                        </div>
+                        <div class="flex justify-center gap-4" style="margin-top: 3rem; flex-wrap: wrap;">
+                            <button class="btn btn-secondary prev-step" data-target="2"><i data-lucide="arrow-left"></i> Back</button>
+                            <button class="btn btn-primary next-step" data-target="4">Review Summary <i data-lucide="arrow-right"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- 7. Appointment Summary & 8. Confirmation CTA (Step 4) -->
+                    <div class="form-section" id="step-4">
+                        <h3 class="text-h3 mb-6">Review Appointment</h3>
+                        <div class="glass-card" style="padding: 2rem; background: rgba(37, 99, 235, 0.05); border: 1px solid var(--color-primary-alpha); margin-bottom: 2rem;">
+                            <div class="grid grid-cols-2" style=" gap: 2rem;">
+                                <div>
+                                    <p class="text-sm text-muted uppercase tracking-wider mb-1">Service</p>
+                                    <p class="font-bold text-lg">Comprehensive Eye Exam</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-muted uppercase tracking-wider mb-1">Specialist</p>
+                                    <p class="font-bold text-lg flex items-center gap-2">
+                                        <img src="assets/images/Dr. Emily Thorne.png" alt="Dr" style="width: 24px; height: 24px; border-radius: 50%; object-fit: cover;">
+                                        Dr. Emily Thorne
+                                    </p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-muted uppercase tracking-wider mb-1">Date</p>
+                                    <p class="font-bold text-lg">Monday, Aug 10, 2026</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-muted uppercase tracking-wider mb-1">Time</p>
+                                    <p class="font-bold text-lg">11:00 AM</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-center gap-4" style="margin-top: 3rem; flex-wrap: wrap;">
+                            <button class="btn btn-secondary prev-step" data-target="3"><i data-lucide="arrow-left"></i> Edit Details</button>
+                            <button class="btn btn-primary" onclick="alert('Appointment Confirmed! Confirmation email sent.'); window.location.href='index.html';">
+                                <i data-lucide="check-circle"></i> Confirm Booking
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer removed for cleaner booking flow -->
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Simple script for multi-step form navigation
+        document.addEventListener('DOMContentLoaded', () => {
+            const nextBtns = document.querySelectorAll('.next-step');
+            const prevBtns = document.querySelectorAll('.prev-step');
+            
+            function showStep(stepNum) {
+                document.querySelectorAll('.form-section').forEach(el => el.classList.remove('active'));
+                document.getElementById('step-' + stepNum).classList.add('active');
+                
+                // Update indicators
+                document.querySelectorAll('.step').forEach((el, index) => {
+                    if (index < stepNum) {
+                        el.classList.add('active');
+                        if (index < stepNum - 1) {
+                            el.classList.add('completed');
+                        }
+                    } else {
+                        el.classList.remove('active', 'completed');
+                    }
+                });
+            }
+
+            nextBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const target = btn.getAttribute('data-target');
+                    showStep(target);
+                });
+            });
+
+            prevBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const target = btn.getAttribute('data-target');
+                    showStep(target);
+                });
+            });
+
+            // UI Interaction for selections
+            document.querySelectorAll('.selection-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    document.querySelectorAll('.selection-card').forEach(c => c.classList.remove('selected'));
+                    this.classList.add('selected');
+                    const radio = this.querySelector('input[type="radio"]');
+                    if(radio) radio.checked = true;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

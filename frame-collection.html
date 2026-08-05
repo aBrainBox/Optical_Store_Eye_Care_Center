@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frame Collection - OpticVibe</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .product-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            padding: 0 !important;
+            overflow: hidden;
+        }
+
+        .product-img-wrapper {
+            height: 250px;
+            overflow: hidden;
+            border-radius: 0;
+            position: relative;
+            background-color: #f1f5f9;
+        }
+
+        .product-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-normal);
+        }
+
+        .product-card:hover .product-img-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .img-cutout {
+            mix-blend-mode: multiply;
+            object-fit: cover !important;
+        }
+
+        .product-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .product-price {
+            margin-top: auto;
+            padding-top: 1rem;
+            color: var(--color-primary);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+    </style>
+</head>
+
+<body class="bg-aurora text-body">
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo"><i data-lucide="eye"></i><span>OpticVibe</span></a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="home-2.html" class="nav-link">Home 2</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="frame-collection.html" class="nav-link active">Frames</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark Mode"><i
+                        data-lucide="moon"></i></button>
+                <button id="rtl-toggle" class="icon-btn" aria-label="Toggle RTL"><i
+                        data-lucide="arrow-right-left"></i></button>
+                <a href="login.html" class="icon-btn" aria-label="Login"><i data-lucide="user"></i></a>
+                <a href="eye-test-booking.html" class="btn btn-primary"><i data-lucide="calendar"></i> Book Appointment</a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu"><i data-lucide="menu"></i></button>
+        </div>
+    </header>
+
+    <main class="content-relative">
+        <!-- 1. Luxury Hero -->
+        <section class="section" style="padding-top: 12rem; padding-bottom: 4rem; text-align: center; background: linear-gradient(180deg, var(--color-primary-alpha) 0%, transparent 100%); border-bottom: 1px solid var(--glass-border);">
+            <div class="container reveal-on-scroll">
+                <h1 class="text-h1" style="max-width: 800px; margin: 0 auto 1.5rem;">The Curator's
+                    Collection</h1>
+                <p class="text-body-lg text-muted" style="max-width: 600px; margin: 0 auto;">Explore our exclusive
+                    range of meticulously crafted frames designed for unparalleled comfort and style.</p>
+            </div>
+        </section>
+
+        <!-- 2. Designer Frames -->
+        <section class="section" id="designer">
+            <div class="container">
+                <div class="mb-12 text-center reveal-on-scroll" style="margin-bottom: 3rem;">
+                    <h2 class="text-h2">Designer Frames</h2>
+                    <p class="text-muted">Exclusive collections from the world's top fashion houses.</p>
+                </div>
+                <div class="grid grid-cols-3" style="gap: 2rem;">
+                    <!-- Card -->
+                    <div class="glass-card product-card reveal-on-scroll delay-100" style="padding: 1.5rem;">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&q=80&w=600"
+                                alt="Frame">
+                        </div>
+                        <div class="product-content">
+                            <h3 class="text-h4 mb-2">Zephyr Titanium</h3>
+                            <p class="text-sm text-muted">Ultra-lightweight aerospace titanium.</p>
+                            <div class="product-price">$350</div>
+                        </div>
+                    </div>
+                    <!-- Card -->
+                    <div class="glass-card product-card reveal-on-scroll delay-200" style="padding: 1.5rem;">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&q=80&w=600"
+                                alt="Frame">
+                        </div>
+                        <div class="product-content">
+                            <h3 class="text-h4 mb-2">Milan Acetate</h3>
+                            <p class="text-sm text-muted">Hand-polished Italian acetate.</p>
+                            <div class="product-price">$280</div>
+                        </div>
+                    </div>
+                    <!-- Card -->
+                    <div class="glass-card product-card reveal-on-scroll delay-300" style="padding: 1.5rem;">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1589642380614-4a8c2147b857?auto=format&fit=crop&q=80&w=600"
+                                alt="Frame">
+                        </div>
+                        <div class="product-content">
+                            <h3 class="text-h4 mb-2">Aura Gold</h3>
+                            <p class="text-sm text-muted">18k gold plated minimalist design.</p>
+                            <div class="product-price">$420</div>
+                        </div>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="glass-card product-card reveal-on-scroll delay-100" style="padding: 1.5rem;">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&q=80&w=600"
+                                alt="Frame">
+                        </div>
+                        <div class="product-content">
+                            <h3 class="text-h4 mb-2">Nova Carbon</h3>
+                            <p class="text-sm text-muted">Ultra-durable carbon fiber frame.</p>
+                            <div class="product-price">$450</div>
+                        </div>
+                    </div>
+                    <!-- Card 5 -->
+                    <div class="glass-card product-card reveal-on-scroll delay-200" style="padding: 1.5rem;">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1582142407894-ec85a1260a46?auto=format&fit=crop&q=80&w=600"
+                                alt="Frame">
+                        </div>
+                        <div class="product-content">
+                            <h3 class="text-h4 mb-2">Luna Crystal</h3>
+                            <p class="text-sm text-muted">Transparent artisan crafted resin.</p>
+                            <div class="product-price">$320</div>
+                        </div>
+                    </div>
+                    <!-- Card 6 -->
+                    <div class="glass-card product-card reveal-on-scroll delay-300" style="padding: 1.5rem;">
+                        <div class="product-img-wrapper">
+                            <img src="assets/images/Atlas Wood.png" alt="Atlas Wood Frame" class="img-cutout">
+                        </div>
+                        <div class="product-content">
+                            <h3 class="text-h4 mb-2">Atlas Wood</h3>
+                            <p class="text-sm text-muted">Sustainably sourced walnut wood finish.</p>
+                            <div class="product-price">$380</div>
+                        </div>
+                    </div>
+                    <!-- Card 7 -->
+                    <div class="glass-card product-card reveal-on-scroll delay-100" style="padding: 1.5rem;">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&q=80&w=600"
+                                alt="Frame">
+                        </div>
+                        <div class="product-content">
+                            <h3 class="text-h4 mb-2">Orion Steel</h3>
+                            <p class="text-sm text-muted">Brushed stainless steel for a modern look.</p>
+                            <div class="product-price">$390</div>
+                        </div>
+                    </div>
+                    <!-- Card 8 -->
+                    <div class="glass-card product-card reveal-on-scroll delay-200" style="padding: 1.5rem;">
+                        <div class="product-img-wrapper">
+                            <img src="assets/images/Venus Tortoise.png" alt="Venus Tortoise Frame" class="img-cutout">
+                        </div>
+                        <div class="product-content">
+                            <h3 class="text-h4 mb-2">Venus Tortoise</h3>
+                            <p class="text-sm text-muted">Classic pattern in a bold square shape.</p>
+                            <div class="product-price">$310</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Reading Glasses -->
+        <section class="section" style="background: rgba(37, 99, 235, 0.02);" id="reading">
+            <div class="container">
+                <div class="mb-12 text-center reveal-on-scroll" style="margin-bottom: 3rem;">
+                    <h2 class="text-h2">Premium Reading Glasses</h2>
+                    <p class="text-muted">Crystal clear vision for the small details.</p>
+                </div>
+                <style>
+                    @media (max-width: 768px) {
+                        .interactive-grid {
+                            grid-template-columns: 1fr !important;
+                        }
+
+                        .interactive-image-container {
+                            min-height: 300px !important;
+                        }
+                    }
+                </style>
+                <div class="grid grid-cols-2 interactive-grid"
+                    style="gap: 4rem; align-items: start;">
+
+                    <!-- Left Side: Interactive Headings (Tabs) -->
+                    <div class="interactive-tabs reveal-on-scroll delay-100"
+                        style="display: flex; flex-direction: column; gap: 1rem;">
+
+                        <div class="tab-item active glass-card" data-target="image-1" onclick="switchTab(this)"
+                            style="padding: 1.5rem; cursor: pointer; transition: all 0.3s ease; border-left: 4px solid var(--color-primary);">
+                            <h3 class="text-h4 mb-2">Scholar Round</h3>
+                            <p class="text-sm text-muted">Classic round frames for comfortable reading.</p>
+                            <div class="product-price" style="font-weight: 700; color: var(--color-primary);">$120</div>
+                        </div>
+
+                        <div class="tab-item glass-card" data-target="image-2" onclick="switchTab(this)"
+                            style="padding: 1.5rem; cursor: pointer; transition: all 0.3s ease; opacity: 0.6; border-left: 4px solid transparent;">
+                            <h3 class="text-h4 mb-2">Executive Rect</h3>
+                            <p class="text-sm text-muted">Sleek rectangular profile.</p>
+                            <div class="product-price" style="font-weight: 700; color: var(--color-primary);">$145</div>
+                        </div>
+
+                        <div class="tab-item glass-card" data-target="image-3" onclick="switchTab(this)"
+                            style="padding: 1.5rem; cursor: pointer; transition: all 0.3s ease; opacity: 0.6; border-left: 4px solid transparent;">
+                            <h3 class="text-h4 mb-2">Librarian Classic</h3>
+                            <p class="text-sm text-muted">Vintage-inspired tortoiseshell.</p>
+                            <div class="product-price" style="font-weight: 700; color: var(--color-primary);">$135</div>
+                        </div>
+
+                        <div class="tab-item glass-card" data-target="image-4" onclick="switchTab(this)"
+                            style="padding: 1.5rem; cursor: pointer; transition: all 0.3s ease; opacity: 0.6; border-left: 4px solid transparent;">
+                            <h3 class="text-h4 mb-2">Modernist Flex</h3>
+                            <p class="text-sm text-muted">Memory titanium frames.</p>
+                            <div class="product-price" style="font-weight: 700; color: var(--color-primary);">$160</div>
+                        </div>
+                    </div>
+
+                    <!-- Right Side: Image Display -->
+                    <div class="interactive-image-container reveal-on-scroll delay-200"
+                        style="position: relative; border-radius: 2rem; overflow: hidden; height: 100%; min-height: 500px; box-shadow: var(--shadow-lg);">
+
+                        <img id="image-1" class="tab-image active img-cutout" src="assets/images/Scholar Round.png"
+                            alt="Scholar Round"
+                            style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 1; transform: scale(1); transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); z-index: 2;">
+
+                        <img id="image-2" class="tab-image img-cutout" src="assets/images/Executive Rect.png"
+                            alt="Executive Rect"
+                            style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transform: scale(1.05); transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1;">
+
+                        <img id="image-3" class="tab-image img-cutout" src="assets/images/Librarian Classic.png"
+                            alt="Librarian Classic"
+                            style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transform: scale(1.05); transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1;">
+
+                        <img id="image-4" class="tab-image img-cutout" src="assets/images/Modernist Flex.png"
+                            alt="Modernist Flex"
+                            style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transform: scale(1.05); transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1;">
+
+                    </div>
+                </div>
+
+                <script>
+                    function switchTab(clickedTab) {
+                        // Reset all tabs
+                        const tabs = document.querySelectorAll('.tab-item');
+                        tabs.forEach(tab => {
+                            tab.classList.remove('active');
+                            tab.style.opacity = '0.6';
+                            tab.style.borderLeftColor = 'transparent';
+                        });
+
+                        // Activate clicked tab
+                        clickedTab.classList.add('active');
+                        clickedTab.style.opacity = '1';
+                        clickedTab.style.borderLeftColor = 'var(--color-primary)';
+
+                        // Handle images
+                        const targetId = clickedTab.getAttribute('data-target');
+                        const images = document.querySelectorAll('.tab-image');
+
+                        images.forEach(img => {
+                            if (img.id === targetId) {
+                                img.style.opacity = '1';
+                                img.style.transform = 'scale(1)';
+                                img.style.zIndex = '2';
+                            } else {
+                                img.style.opacity = '0';
+                                img.style.transform = 'scale(1.05)';
+                                img.style.zIndex = '1';
+                            }
+                        });
+                    }
+                </script>
+            </div>
+        </section>
+
+        <!-- 4. Sunglasses -->
+        <section class="section" id="sunglasses">
+            <div class="container">
+                <div class="mb-12 text-center reveal-on-scroll" style="margin-bottom: 3rem;">
+                    <h2 class="text-h2">Luxury Sunglasses</h2>
+                    <p class="text-muted">100% UV Protection with uncompromising style.</p>
+                </div>
+                <div class="grid grid-cols-3" style="gap: 2rem;">
+                    <div class="glass-card product-card reveal-on-scroll delay-100" style="padding: 1.5rem;">
+                        <div class="product-img-wrapper"><img src="assets/images/Riviera Polarized.png"
+                                alt="Riviera Polarized" class="img-cutout"></div>
+                        <div class="product-content">
+                            <h3 class="text-h4 mb-2">Riviera Polarized</h3>
+                            <p class="text-sm text-muted">Advanced polarization for glare reduction.</p>
+                            <div class="product-price">$290</div>
+                        </div>
+                    </div>
+                    <div class="glass-card product-card reveal-on-scroll delay-200" style="padding: 1.5rem;">
+                        <div class="product-img-wrapper"><img src="assets/images/Aviator Classic.png"
+                                alt="Aviator Classic" class="img-cutout"></div>
+                        <div class="product-content">
+                            <h3 class="text-h4 mb-2">Aviator Classic</h3>
+                            <p class="text-sm text-muted">Timeless design with mirrored lenses.</p>
+                            <div class="product-price">$250</div>
+                        </div>
+                    </div>
+                    <div class="glass-card product-card reveal-on-scroll delay-300" style="padding: 1.5rem;">
+                        <div class="product-img-wrapper"><img src="assets/images/Oversized Glamour eye specs.png"
+                                alt="Oversized Glamour" class="img-cutout"
+                                style="filter: brightness(1.15) contrast(1.2);"></div>
+                        <div class="product-content">
+                            <h3 class="text-h4 mb-2">Oversized Glamour</h3>
+                            <p class="text-sm text-muted">Gradient tint for everyday elegance.</p>
+                            <div class="product-price">$310</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Sports Glasses -->
+        <section class="section" style="background: rgba(16, 185, 129, 0.02);" id="sports">
+            <div class="container">
+                <div class="mb-12 text-center reveal-on-scroll" style="margin-bottom: 3rem;">
+                    <h2 class="text-h2">Performance Sports</h2>
+                    <p class="text-muted">Durable frames for active lifestyles.</p>
+                </div>
+                <div class="grid grid-cols-4" style="gap: 2rem;">
+                    <div class="glass-card product-card reveal-on-scroll delay-100" style="padding: 1.5rem;">
+                        <div class="product-img-wrapper"><img src="assets/images/Velocity Pro.png" alt="Velocity Pro"
+                                class="img-cutout"></div>
+                        <div class="product-content">
+                            <h3 class="text-h4 mb-2">Velocity Pro</h3>
+                            <p class="text-sm text-muted">Wrap-around design with impact resistance.</p>
+                            <div class="product-price">$180</div>
+                        </div>
+                    </div>
+                    <div class="glass-card product-card reveal-on-scroll delay-200" style="padding: 1.5rem;">
+                        <div class="product-img-wrapper"><img src="assets/images/Trailblazer.png" alt="Trailblazer"
+                                class="img-cutout"></div>
+                        <div class="product-content">
+                            <h3 class="text-h4 mb-2">Trailblazer</h3>
+                            <p class="text-sm text-muted">Anti-fog technology for extreme conditions.</p>
+                            <div class="product-price">$210</div>
+                        </div>
+                    </div>
+                    <div class="glass-card product-card reveal-on-scroll delay-300" style="padding: 1.5rem;">
+                        <div class="product-img-wrapper"><img src="assets/images/Enduro Max.png" alt="Enduro Max"
+                                class="img-cutout"></div>
+                        <div class="product-content">
+                            <h3 class="text-h4 mb-2">Enduro Max</h3>
+                            <p class="text-sm text-muted">Lightweight TR-90 frame for endurance athletes.</p>
+                            <div class="product-price">$195</div>
+                        </div>
+                    </div>
+                    <div class="glass-card product-card reveal-on-scroll delay-400" style="padding: 1.5rem;">
+                        <div class="product-img-wrapper"><img src="assets/images/Alpine Shield.png" alt="Alpine Shield"
+                                class="img-cutout"></div>
+                        <div class="product-content">
+                            <h3 class="text-h4 mb-2">Alpine Shield</h3>
+                            <p class="text-sm text-muted">Polarized lenses with side wind protection.</p>
+                            <div class="product-price">$220</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Kids Frames -->
+        <section class="section" id="kids">
+            <div class="container">
+                <div class="mb-12 text-center reveal-on-scroll" style="margin-bottom: 3rem;">
+                    <h2 class="text-h2">Kids Collection</h2>
+                    <p class="text-muted">Flexible, durable, and colorful.</p>
+                </div>
+                <div class="grid grid-cols-4" style="gap: 2rem;">
+                    <div class="glass-card product-card reveal-on-scroll delay-100" style="padding: 1.5rem;">
+                        <div class="product-img-wrapper"><img src="assets/images/Flexi Frame Blue.png"
+                                alt="Flexi Frame Blue" class="img-cutout"></div>
+                        <div class="product-content">
+                            <h3 class="text-h4 mb-2">Flexi Frame Blue</h3>
+                            <p class="text-sm text-muted">180-degree hinge flexibility.</p>
+                            <div class="product-price">$95</div>
+                        </div>
+                    </div>
+                    <div class="glass-card product-card reveal-on-scroll delay-200" style="padding: 1.5rem;">
+                        <div class="product-img-wrapper"><img src="assets/images/Junior Sport.png" alt="Junior Sport"
+                                class="img-cutout"></div>
+                        <div class="product-content">
+                            <h3 class="text-h4 mb-2">Junior Sport</h3>
+                            <p class="text-sm text-muted">Includes adjustable head strap.</p>
+                            <div class="product-price">$110</div>
+                        </div>
+                    </div>
+                    <div class="glass-card product-card reveal-on-scroll delay-300" style="padding: 1.5rem;">
+                        <div class="product-img-wrapper"><img src="assets/images/Tiny Tots Round.png"
+                                alt="Tiny Tots Round" class="img-cutout"></div>
+                        <div class="product-content">
+                            <h3 class="text-h4 mb-2">Tiny Tots Round</h3>
+                            <p class="text-sm text-muted">Ultra-durable, BPA-free materials.</p>
+                            <div class="product-price">$85</div>
+                        </div>
+                    </div>
+                    <div class="glass-card product-card reveal-on-scroll delay-400" style="padding: 1.5rem;">
+                        <div class="product-img-wrapper"><img src="assets/images/Stardust Pink.png" alt="Stardust Pink"
+                                class="img-cutout"></div>
+                        <div class="product-content">
+                            <h3 class="text-h4 mb-2">Stardust Pink</h3>
+                            <p class="text-sm text-muted">Sparkling frames for little fashionistas.</p>
+                            <div class="product-price">$105</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Lens Types (Info Grid) -->
+        <section class="section" style="background: rgba(14, 165, 233, 0.05);">
+            <div class="container">
+                <h2 class="text-h2 text-center reveal-on-scroll mb-12" style="margin-bottom: 3rem;">Customize Your
+                    Lenses</h2>
+                <div class="grid grid-cols-3" style="gap: 2rem;">
+                    <div class="glass-card reveal-on-scroll delay-100" style="overflow: hidden; text-align: center; display: flex; flex-direction: column;">
+                        <img src="assets/images/Photochromic.png" alt="Photochromic" style="width: 100%; height: 220px; object-fit: cover;">
+                        <div style="padding: 2rem; flex-grow: 1;">
+                            <h4 class="text-h4">Photochromic</h4>
+                            <p class="text-sm text-muted">Adapts seamlessly from indoor clear to outdoor dark.</p>
+                        </div>
+                    </div>
+                    <div class="glass-card reveal-on-scroll delay-200" style="overflow: hidden; text-align: center; display: flex; flex-direction: column;">
+                        <img src="assets/images/Blue Light Filter.png" alt="Blue Light Filter" style="width: 100%; height: 220px; object-fit: cover;">
+                        <div style="padding: 2rem; flex-grow: 1;">
+                            <h4 class="text-h4">Blue Light Filter</h4>
+                            <p class="text-sm text-muted">Essential protection for heavy digital device users.</p>
+                        </div>
+                    </div>
+                    <div class="glass-card reveal-on-scroll delay-300" style="overflow: hidden; text-align: center; display: flex; flex-direction: column;">
+                        <img src="assets/images/High Index.png" alt="High Index" style="width: 100%; height: 220px; object-fit: cover;">
+                        <div style="padding: 2rem; flex-grow: 1;">
+                            <h4 class="text-h4">High Index</h4>
+                            <p class="text-sm text-muted">Ultra-thin lenses for stronger prescriptions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Appointment CTA -->
+        <section class="section">
+            <div class="container text-center reveal-on-scroll">
+                <div class="glass-card"
+                    style="padding: 4rem 2rem; background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(14, 165, 233, 0.1)); border-color: var(--color-secondary);">
+                    <h2 class="text-h2 mb-4">Need Help Choosing?</h2>
+                    <p class="text-body-lg text-muted mb-8" style="max-width: 600px; margin: 0 auto 2rem;">Book a
+                        styling consultation with one of our certified opticians to find your perfect fit.</p>
+                    <a href="eye-test-booking.html" class="btn btn-secondary">Book Styling Session</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="reveal-on-scroll">
+                    <a href="index.html" class="logo" style="margin-bottom: 1.5rem;">
+                        <i data-lucide="eye"></i>
+                        <span>OpticVibe</span>
+                    </a>
+                    <p class="text-muted text-sm" style="max-width: 300px; margin-bottom: 2rem;">Redefining eye care
+                        through advanced technology and uncompromising style.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg"
+                                width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg></a>
+                        <a href="#" class="social-icon" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg"
+                                width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg></a>
+                        <a href="#" class="social-icon" aria-label="X"><svg xmlns="http://www.w3.org/2000/svg"
+                                width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
+                                <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
+                            </svg></a>
+                        <a href="#" class="social-icon" aria-label="YouTube"><svg xmlns="http://www.w3.org/2000/svg"
+                                width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z">
+                                </path>
+                                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                            </svg></a>
+                    </div>
+                </div>
+
+                <div class="reveal-on-scroll delay-100">
+                    <h4 class="footer-title">Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="#">Our Specialists</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="reveal-on-scroll delay-200">
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="services.html">Eye Examination</a></li>
+                        <li><a href="frame-collection.html">Frame Collection</a></li>
+                        <li><a href="#">Contact Lenses</a></li>
+                        <li><a href="eye-test-booking.html">Book Test</a></li>
+                    </ul>
+                </div>
+
+                <div class="reveal-on-scroll delay-300">
+                    <h4 class="footer-title">Newsletter</h4>
+                    <p class="text-sm text-muted" style="margin-bottom: 1rem;">Subscribe for updates and exclusive
+                        offers.</p>
+                    <form class="flex gap-4" style="flex-direction: column;">
+                        <input type="email" class="form-control" placeholder="Enter your email" required
+                            style="padding: 0.75rem; border: 1px solid var(--color-border); border-radius: 8px;">
+                        <button type="submit" class="btn btn-primary" style="padding: 0.75rem;">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom reveal-on-scroll">
+                <p>&copy; 2026 OpticVibe. All rights reserved.</p>
+                <div class="flex gap-4 text-sm">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

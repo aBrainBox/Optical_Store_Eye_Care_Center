@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpticVibe - Luxury Eye Care & Exclusive Frames</title>
+    <meta name="description" content="Discover premium eye care and luxury eyewear collections at OpticVibe.">
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Specific Styles for Home 2 Parallax & Luxury Feel */
+        .parallax-hero {
+            position: relative;
+            overflow: hidden;
+        }
+        .parallax-hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('assets/images/home2-hero.png');
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            animation: kenBurns 15s infinite alternate ease-in-out;
+            z-index: 0;
+        }
+        @keyframes kenBurns {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+        .parallax-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(2, 6, 23, 0.9), rgba(2, 6, 23, 0.4));
+            z-index: 1;
+        }
+        /* Force header background on Home 2 because hero is dark */
+        .header {
+            background: var(--glass-bg) !important;
+            backdrop-filter: blur(20px) !important;
+            -webkit-backdrop-filter: blur(20px) !important;
+            border-bottom: 1px solid var(--glass-border) !important;
+        }
+        .luxury-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+        }
+        html.dark .luxury-card {
+            background: rgba(15,23,42,0.3);
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-auto-rows: 250px;
+            gap: 1.5rem;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+        .gallery-item:nth-child(1) { grid-column: span 8; grid-row: span 2; }
+        .gallery-item:nth-child(2) { grid-column: span 4; grid-row: span 1; }
+        .gallery-item:nth-child(3) { grid-column: span 4; grid-row: span 1; }
+        .gallery-item:nth-child(4) { grid-column: span 4; grid-row: span 1; }
+        .gallery-item:nth-child(5) { grid-column: span 8; grid-row: span 1; }
+        
+        @media (max-width: 992px) {
+            .gallery-grid {
+                grid-template-columns: repeat(1, 1fr);
+                grid-auto-rows: 300px;
+            }
+            .gallery-item:nth-child(n) { grid-column: span 1; grid-row: span 1; }
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .split-section {
+            display: flex;
+            min-height: 80vh;
+        }
+        .split-half {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem;
+        }
+        .split-img {
+            background-image: url('https://images.unsplash.com/photo-1559564177-3e6f9b1f24d8?auto=format&fit=crop&q=80&w=1000');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-aurora text-body">
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i data-lucide="eye"></i>
+                <span>OpticVibe</span>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="home-2.html" class="nav-link active">Home 2</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="frame-collection.html" class="nav-link">Frames</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+            
+            <div class="nav-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark Mode">
+                    <i data-lucide="moon"></i>
+                </button>
+                <button id="rtl-toggle" class="icon-btn" aria-label="Toggle RTL">
+                    <i data-lucide="arrow-right-left"></i>
+                </button>
+                <a href="login.html" class="icon-btn" aria-label="Login">
+                    <i data-lucide="user"></i>
+                </a>
+                <a href="eye-test-booking.html" class="btn btn-primary">
+                    <i data-lucide="calendar"></i>
+                    Book Appointment
+                </a>
+            </div>
+            
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="content-relative">
+        <!-- Section 1: Luxury Parallax Hero -->
+        <section class="section parallax-hero" style="min-height: 100vh; display: flex; align-items: center; color: white;">
+            <div class="parallax-hero-bg"></div>
+            <div class="parallax-overlay"></div>
+            <div class="container relative z-10 text-center reveal-on-scroll" style="z-index: 10;">
+                <p class="text-sm uppercase tracking-widest mb-4" style="letter-spacing: 4px; color: var(--color-secondary-light);">The Epitome of Vision</p>
+                <h1 class="text-h1" style="color: white; margin-bottom: 2rem;">Luxury Eyewear <br>& Precision Care</h1>
+                <p class="text-body-lg" style="max-width: 600px; margin: 0 auto 3rem; color: #cbd5e1;">A curated experience for those who demand excellence in every detail of their vision and style.</p>
+                <a href="frame-collection.html" class="btn btn-primary" style="padding: 1rem 3rem;">View The Collection</a>
+            </div>
+        </section>
+
+        <!-- Section 2: Centered Section (Philosophy) -->
+        <section class="section" style="background: var(--color-bg-card); position: relative; overflow: hidden;">
+            <!-- Decorative background elements -->
+            <div style="position: absolute; top: -50%; left: -10%; width: 500px; height: 500px; background: radial-gradient(circle, var(--color-primary-alpha) 0%, transparent 70%); border-radius: 50%; filter: blur(60px); z-index: 0; opacity: 0.5;"></div>
+            <div style="position: absolute; bottom: -50%; right: -10%; width: 500px; height: 500px; background: radial-gradient(circle, var(--color-secondary-alpha) 0%, transparent 70%); border-radius: 50%; filter: blur(60px); z-index: 0; opacity: 0.5;"></div>
+            
+            <div class="container text-center reveal-on-scroll relative z-10" data-animation="animate-fade-up">
+                <span class="text-sm uppercase tracking-widest mb-4" style="letter-spacing: 4px; color: var(--color-primary); display: block;">Our Philosophy</span>
+                <h2 class="text-h2 mb-4" style="margin-bottom: 1.5rem;">Artistry Meets Optometry</h2>
+                <p class="text-muted text-body-lg mb-8" style="margin-bottom: 4rem; max-width: 800px; margin-left: auto; margin-right: auto;">We believe that eyewear is the most personal accessory you can wear. It defines your face and enhances your perspective on the world. Our specialists blend medical precision with high-end fashion to deliver an unparalleled optical experience.</p>
+                
+                <div class="grid grid-cols-4" style="gap: 0;">
+                    <!-- Feature 1 -->
+                    <div class="luxury-card reveal-on-scroll delay-100" style="text-align: center; transition: transform 0.3s ease; overflow: hidden; border: 1px solid var(--color-border);">
+                        <img src="assets/images/Premium Materials.png" alt="Premium Materials" style="width: 100%; height: 250px; display: block; object-fit: cover;">
+                        <div style="padding: 2rem 1.5rem;">
+                            <h4 class="text-h4 mb-2">Premium Materials</h4>
+                            <p class="text-sm text-muted">Titanium, gold, and fine acetate sourced globally for unmatched durability and comfort.</p>
+                        </div>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div class="luxury-card reveal-on-scroll delay-200" style="text-align: center; transition: transform 0.3s ease; overflow: hidden; border: 1px solid var(--color-border);">
+                        <img src="assets/images/Exact Precision.png" alt="Exact Precision" style="width: 100%; height: 250px; display: block; object-fit: cover;">
+                        <div style="padding: 2rem 1.5rem;">
+                            <h4 class="text-h4 mb-2">Exact Precision</h4>
+                            <p class="text-sm text-muted">Digital eye exams and lens crafting with measurements accurate to 1/100th of a millimeter.</p>
+                        </div>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div class="luxury-card reveal-on-scroll delay-300" style="text-align: center; transition: transform 0.3s ease; overflow: hidden; border: 1px solid var(--color-border);">
+                        <img src="assets/images/Master Craftsmanship.png" alt="Master Craftsmanship" style="width: 100%; height: 250px; display: block; object-fit: cover;">
+                        <div style="padding: 2rem 1.5rem;">
+                            <h4 class="text-h4 mb-2">Master Craftsmanship</h4>
+                            <p class="text-sm text-muted">Each frame is meticulously hand-adjusted by our master opticians for the perfect fit.</p>
+                        </div>
+                    </div>
+                    <!-- Feature 4 -->
+                    <div class="luxury-card reveal-on-scroll delay-400" style="text-align: center; transition: transform 0.3s ease; overflow: hidden; border: 1px solid var(--color-border);">
+                        <img src="assets/images/Advanced Lens Tech.png" alt="Advanced Lens Tech" style="width: 100%; height: 250px; display: block; object-fit: cover;">
+                        <div style="padding: 2rem 1.5rem;">
+                            <h4 class="text-h4 mb-2">Advanced Lens Tech</h4>
+                            <p class="text-sm text-muted">State-of-the-art coatings for clarity, blue-light protection, and UV resistance.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Animated Counters -->
+        <section class="section" style="background: var(--glass-bg); border-top: 1px solid var(--glass-border);">
+            <div class="container">
+                <div class="grid grid-cols-4" style="text-align: center; gap: 2rem;">
+                    <div class="reveal-on-scroll delay-100">
+                        <h3 class="text-h1 count-up" data-target="15000" style="color: var(--color-primary);">0</h3>
+                        <p class="text-muted font-semibold uppercase tracking-wider">Happy Patients</p>
+                    </div>
+                    <div class="reveal-on-scroll delay-200">
+                        <h3 class="text-h1 count-up" data-target="500" style="color: var(--color-secondary);">0</h3>
+                        <p class="text-muted font-semibold uppercase tracking-wider">Luxury Frames</p>
+                    </div>
+                    <div class="reveal-on-scroll delay-300">
+                        <h3 class="text-h1 count-up" data-target="12" style="color: var(--color-accent);">0</h3>
+                        <p class="text-muted font-semibold uppercase tracking-wider">Expert Doctors</p>
+                    </div>
+                    <div class="reveal-on-scroll delay-400">
+                        <div class="flex justify-center items-end h-full">
+                            <h3 class="text-h1 count-up" data-target="25" style="color: var(--color-success); display: inline-block;">0</h3>
+                            <span class="text-h2" style="color: var(--color-success); margin-bottom: 0.5rem;">+</span>
+                        </div>
+                        <p class="text-muted font-semibold uppercase tracking-wider">Years Experience</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Doctor Highlights -->
+        <section class="section">
+            <div class="container">
+                <div class="text-center reveal-on-scroll" style="margin-bottom: 4rem;">
+                    <h2 class="text-h2">World-Class Specialists</h2>
+                    <p class="text-muted">Our board-certified ophthalmologists and optometrists.</p>
+                </div>
+                
+                <div class="grid grid-cols-3" style="gap: 3rem;">
+                    <!-- Doctor 1 -->
+                    <div class="glass-card luxury-card reveal-on-scroll delay-100" style="padding: 2rem; text-align: center;">
+                        <img src="assets/images/Dr. Robert Thorne.png" alt="Dr. Robert Thorne" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; margin: 0 auto 1.5rem; border: 4px solid var(--color-primary-alpha); display: block;">
+                        <h3 class="text-h4">Dr. Robert Thorne</h3>
+                        <p class="text-primary font-bold" style="color: var(--color-primary); margin-bottom: 1rem;">Chief Optometrist</p>
+                        <p class="text-sm text-muted">Specializes in advanced contact lens fittings and myopia management.</p>
+                    </div>
+                    <!-- Doctor 2 -->
+                    <div class="glass-card luxury-card reveal-on-scroll delay-200" style="padding: 2rem; text-align: center;">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=300" alt="Dr. Elena Rostova" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; margin: 0 auto 1.5rem; border: 4px solid var(--color-secondary-alpha);">
+                        <h3 class="text-h4">Dr. Elena Rostova</h3>
+                        <p class="text-primary font-bold" style="color: var(--color-secondary); margin-bottom: 1rem;">Ophthalmologist</p>
+                        <p class="text-sm text-muted">Expert in glaucoma treatment and refractive surgery consultations.</p>
+                    </div>
+                    <!-- Doctor 3 -->
+                    <div class="glass-card luxury-card reveal-on-scroll delay-300" style="padding: 2rem; text-align: center;">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&q=80&w=300" alt="Dr. James Chen" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; margin: 0 auto 1.5rem; border: 4px solid var(--color-accent-alpha);">
+                        <h3 class="text-h4">Dr. James Chen</h3>
+                        <p class="text-primary font-bold" style="color: var(--color-accent); margin-bottom: 1rem;">Pediatric Optometrist</p>
+                        <p class="text-sm text-muted">Dedicated to pediatric eye care and vision therapy programs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Premium Gallery -->
+        <section class="section" style="padding: 6rem 2rem; max-width: 1400px; margin: 0 auto;">
+            <div class="text-center reveal-on-scroll" style="margin-bottom: 4rem;">
+                <h2 class="text-h2">Curated Collection</h2>
+                <p class="text-muted">Discover our handpicked selection of premium frames and styles.</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item reveal-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&q=80&w=1200" alt="Premium Eyewear">
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 2rem; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); color: white; display: flex; flex-direction: column; justify-content: flex-end;">
+                        <h3 class="text-h4" style="margin-bottom: 0.5rem; text-align: center; color: white !important;">Summer Collection</h3>
+                        <p class="text-sm" style="color: rgba(255,255,255,0.9); text-align: center;">Explore our vibrant new arrivals.</p>
+                    </div>
+                </div>
+                <div class="gallery-item reveal-on-scroll delay-100">
+                    <img src="assets/images/Classic Frames Timeless elegance .png" alt="Classic Frames">
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); color: white; display: flex; flex-direction: column; justify-content: flex-end;">
+                        <h3 class="text-h4" style="margin-bottom: 0.5rem; text-align: center; color: white !important;">Classic Frames</h3>
+                        <p class="text-sm" style="color: rgba(255,255,255,0.9); text-align: center;">Timeless elegance.</p>
+                    </div>
+                </div>
+                <div class="gallery-item reveal-on-scroll delay-200">
+                    <img src="https://images.unsplash.com/photo-1509695507497-903c140c43b0?auto=format&fit=crop&q=80&w=600" alt="Vintage Style">
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); color: white; display: flex; flex-direction: column; justify-content: flex-end;">
+                        <h3 class="text-h4" style="margin-bottom: 0.5rem; text-align: center; color: white !important;">Vintage Style</h3>
+                        <p class="text-sm" style="color: rgba(255,255,255,0.9); text-align: center;">Retro inspired designs.</p>
+                    </div>
+                </div>
+                <div class="gallery-item reveal-on-scroll delay-300">
+                    <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&q=80&w=600" alt="Modern Look">
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); color: white; display: flex; flex-direction: column; justify-content: flex-end;">
+                        <h3 class="text-h4" style="margin-bottom: 0.5rem; text-align: center; color: white !important;">Modern Look</h3>
+                        <p class="text-sm" style="color: rgba(255,255,255,0.9); text-align: center;">Sleek and contemporary.</p>
+                    </div>
+                </div>
+                <div class="gallery-item reveal-on-scroll delay-400">
+                    <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&q=80&w=1200" alt="Luxury Brands">
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 2rem; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); color: white; display: flex; flex-direction: column; justify-content: flex-end;">
+                        <h3 class="text-h4" style="margin-bottom: 0.5rem; text-align: center; color: white !important;">Designer Brands</h3>
+                        <p class="text-sm" style="color: rgba(255,255,255,0.9); text-align: center;">The pinnacle of eyewear fashion.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Gradient CTA -->
+        <section class="section" style="padding: 6rem 2rem;">
+            <div class="container reveal-on-scroll" style="max-width: 1100px; margin: 0 auto; background: linear-gradient(135deg, rgba(239, 223, 223, 0.6), rgba(213, 234, 245, 0.8)); border: 1px solid var(--color-primary); border-radius: var(--radius-lg); padding: 5rem 2rem; text-align: center; box-shadow: var(--shadow-sm);">
+                <h2 class="text-h1" style="color: var(--color-text-main); margin-bottom: 1rem; font-weight: 700;">Experience The Difference</h2>
+                <p class="text-muted text-body-lg" style="margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto; color: var(--color-text-muted);">Schedule your private consultation and frame fitting session today.</p>
+                <div class="flex justify-center">
+                    <a href="eye-test-booking.html" class="btn btn-primary" style="padding: 1rem 2.5rem; background: linear-gradient(to right, var(--color-primary), #B45309); color: white; border: none; border-radius: 9999px; font-weight: 500; display: inline-flex; align-items: center; gap: 0.5rem; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                        Book Consultation <i data-lucide="arrow-right" style="width: 20px; height: 20px;"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="reveal-on-scroll">
+                    <a href="index.html" class="logo" style="margin-bottom: 1.5rem;">
+                        <i data-lucide="eye"></i>
+                        <span>OpticVibe</span>
+                    </a>
+                    <p class="text-muted text-sm" style="max-width: 300px; margin-bottom: 2rem;">Redefining eye care through advanced technology and uncompromising style.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                        <a href="#" class="social-icon" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+                        <a href="#" class="social-icon" aria-label="X"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z" /><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" /></svg></a>
+                        <a href="#" class="social-icon" aria-label="YouTube"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
+                    </div>
+                </div>
+                
+                <div class="reveal-on-scroll delay-100">
+                    <h4 class="footer-title">Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="#">Our Specialists</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="reveal-on-scroll delay-200">
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="services.html">Eye Examination</a></li>
+                        <li><a href="frame-collection.html">Frame Collection</a></li>
+                        <li><a href="#">Contact Lenses</a></li>
+                        <li><a href="eye-test-booking.html">Book Test</a></li>
+                    </ul>
+                </div>
+                
+                <div class="reveal-on-scroll delay-300">
+                    <h4 class="footer-title">Newsletter</h4>
+                    <p class="text-sm text-muted" style="margin-bottom: 1rem;">Subscribe for updates and exclusive offers.</p>
+                    <form class="flex gap-4" style="flex-direction: column;">
+                        <input type="email" class="form-control" placeholder="Enter your email" required style="padding: 0.75rem; border: 1px solid var(--color-border); border-radius: 8px;">
+                        <button type="submit" class="btn btn-primary" style="padding: 0.75rem;">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom reveal-on-scroll">
+                <p>&copy; 2026 OpticVibe. All rights reserved.</p>
+                <div class="flex gap-4 text-sm">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Animated Counters Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const counters = document.querySelectorAll('.count-up');
+            const speed = 200; // The lower the slower
+
+            const animateCounters = (entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = +counter.getAttribute('data-target');
+                        
+                        const updateCount = () => {
+                            const count = +counter.innerText;
+                            const inc = target / speed;
+
+                            if (count < target) {
+                                counter.innerText = Math.ceil(count + inc);
+                                setTimeout(updateCount, 15);
+                            } else {
+                                counter.innerText = target;
+                            }
+                        };
+                        updateCount();
+                        observer.unobserve(counter);
+                    }
+                });
+            };
+
+            const counterObserver = new IntersectionObserver(animateCounters, {
+                threshold: 0.5
+            });
+
+            counters.forEach(counter => {
+                counterObserver.observe(counter);
+            });
+        });
+    </script>
+</body>
+</html>
+

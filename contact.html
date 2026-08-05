@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - OpticVibe</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-aurora text-body">
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo"><i data-lucide="eye"></i><span>OpticVibe</span></a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="home-2.html" class="nav-link">Home 2</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="frame-collection.html" class="nav-link">Frames</a>
+                <a href="contact.html" class="nav-link active">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark Mode"><i data-lucide="moon"></i></button>
+                <button id="rtl-toggle" class="icon-btn" aria-label="Toggle RTL"><i data-lucide="arrow-right-left"></i></button>
+                <a href="login.html" class="icon-btn" aria-label="Login"><i data-lucide="user"></i></a>
+                <a href="eye-test-booking.html" class="btn btn-primary"><i data-lucide="calendar"></i> Book Appointment</a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu"><i data-lucide="menu"></i></button>
+        </div>
+    </header>
+
+    <main class="content-relative">
+        <!-- 1. Hero -->
+        <section class="section" style="padding-top: 12rem; padding-bottom: 4rem; text-align: center; background: linear-gradient(180deg, var(--color-primary-alpha) 0%, transparent 100%); border-bottom: 1px solid var(--glass-border);">
+            <div class="container reveal-on-scroll">
+                <h1 class="text-h1 mb-4">Get in Touch</h1>
+                <p class="text-muted text-body-lg" style="max-width: 600px; margin: 0 auto;">We're here to assist you with appointments, frame inquiries, and emergency eye care.</p>
+            </div>
+        </section>
+
+        <!-- 2. Contact Form + Info + Map -->
+        <section class="section">
+            <div class="container grid grid-cols-contact" style="gap: 4rem;">
+                
+                <!-- Contact Info Side -->
+                <div class="reveal-on-scroll delay-100">
+                    <div class="glass-card" style="padding: 2.5rem; height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <h3 class="text-h3 mb-6">Contact Information</h3>
+                            
+                            <ul style="list-style: none; display: grid; gap: 1.5rem; margin-bottom: 2.5rem;">
+                                <li class="flex gap-4">
+                                    <div class="icon-btn" style="width: 48px; height: 48px; flex-shrink: 0; background: var(--color-primary-alpha); color: var(--color-primary);"><i data-lucide="map-pin"></i></div>
+                                    <div>
+                                        <p class="font-bold">Address</p>
+                                        <p class="text-muted text-sm">123 Visionary Blvd, Suite 400<br>New York, NY 10001</p>
+                                    </div>
+                                </li>
+                                <li class="flex gap-4">
+                                    <div class="icon-btn" style="width: 48px; height: 48px; flex-shrink: 0; background: var(--color-primary-alpha); color: var(--color-primary);"><i data-lucide="phone"></i></div>
+                                    <div>
+                                        <p class="font-bold">Phone</p>
+                                        <p class="text-muted text-sm">+1 (555) 123-4567</p>
+                                    </div>
+                                </li>
+                                <li class="flex gap-4">
+                                    <div class="icon-btn" style="width: 48px; height: 48px; flex-shrink: 0; background: var(--color-primary-alpha); color: var(--color-primary);"><i data-lucide="mail"></i></div>
+                                    <div>
+                                        <p class="font-bold">Email</p>
+                                        <p class="text-muted text-sm">hello@opticvibe.com</p>
+                                    </div>
+                                </li>
+                                <li class="flex gap-4">
+                                    <div class="icon-btn" style="width: 48px; height: 48px; flex-shrink: 0; background: rgba(239, 68, 68, 0.1); color: var(--color-danger); border-color: rgba(239, 68, 68, 0.2);"><i data-lucide="alert-triangle"></i></div>
+                                    <div>
+                                        <p class="font-bold text-danger" style="color: var(--color-danger);">Emergency Contact</p>
+                                        <p class="text-muted text-sm">24/7 on-call doctor: +1 (555) 999-0000</p>
+                                    </div>
+                                </li>
+                            </ul>
+
+                            <h4 class="font-bold mb-4">Business Hours</h4>
+                            <ul style="list-style: none; display: grid; gap: 0.5rem;" class="text-muted text-sm text-center">
+                                <li class="flex justify-between mobile-flex-col"><span>Monday - Friday</span> <span>9:00 AM - 7:00 PM</span></li>
+                                <li class="flex justify-between mobile-flex-col"><span>Saturday</span> <span>10:00 AM - 5:00 PM</span></li>
+                                <li class="flex justify-between mobile-flex-col"><span>Sunday</span> <span>Closed</span></li>
+                            </ul>
+
+                            <div style="margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--color-border); text-align: center;">
+                                <h4 class="font-bold mb-4">Follow Us</h4>
+                                <div class="social-icons" style="justify-content: center; gap: 1rem;">
+                                    <a href="#" class="social-icon" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                                    <a href="#" class="social-icon" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+                                    <a href="#" class="social-icon" aria-label="X"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z" /><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" /></svg></a>
+                                    <a href="#" class="social-icon" aria-label="YouTube"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form & Map Side -->
+                <div class="reveal-on-scroll delay-200">
+                    <div class="glass-card" style="padding: 2.5rem; margin-bottom: 2rem;">
+                        <h3 class="text-h3 mb-6">Send us a Message</h3>
+                        <style>
+                            #contact-form .form-control {
+                                border: 1px solid var(--color-border) !important;
+                            }
+                            #contact-form .form-control:focus {
+                                border-color: var(--color-primary) !important;
+                            }
+                        </style>
+                        <form id="contact-form">
+                            <div class="grid grid-cols-2" style="gap: 1.5rem;">
+                                <div class="form-group mb-0">
+                                    <input type="text" class="form-control" placeholder=" " id="name" required>
+                                    <label class="floating-label" for="name">Full Name</label>
+                                    <i data-lucide="user" style="position: absolute; right: 1.25rem; top: 50%; transform: translateY(-50%); color: var(--color-text-muted); pointer-events: none;"></i>
+                                </div>
+                                <div class="form-group mb-0">
+                                    <input type="email" class="form-control" placeholder=" " id="email_contact" required>
+                                    <label class="floating-label" for="email_contact">Email Address</label>
+                                    <i data-lucide="mail" style="position: absolute; right: 1.25rem; top: 50%; transform: translateY(-50%); color: var(--color-text-muted); pointer-events: none;"></i>
+                                </div>
+                                <div class="form-group mb-0 col-span-2">
+                                    <input type="text" class="form-control" placeholder=" " id="subject" required>
+                                    <label class="floating-label" for="subject">Subject</label>
+                                </div>
+                                <div class="form-group mb-0 col-span-2">
+                                    <textarea class="form-control" placeholder=" " id="message" rows="5" required></textarea>
+                                    <label class="floating-label" for="message">Your Message</label>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary mt-6" style="width: 100%;">
+                                Send Message <i data-lucide="send"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Map Embed -->
+                    <div class="glass-card" style="padding: 0.5rem; height: 300px;">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.15830869428!2d-74.11976397304603!3d40.69766374874431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus" width="100%" height="100%" style="border:0; border-radius: var(--radius-sm);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="reveal-on-scroll">
+                    <a href="index.html" class="logo" style="margin-bottom: 1.5rem;">
+                        <i data-lucide="eye"></i>
+                        <span>OpticVibe</span>
+                    </a>
+                    <p class="text-muted text-sm" style="max-width: 300px; margin-bottom: 2rem;">Redefining eye care through advanced technology and uncompromising style.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                        <a href="#" class="social-icon" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+                        <a href="#" class="social-icon" aria-label="X"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z" /><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" /></svg></a>
+                        <a href="#" class="social-icon" aria-label="YouTube"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
+                    </div>
+                </div>
+                
+                <div class="reveal-on-scroll delay-100">
+                    <h4 class="footer-title">Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="#">Our Specialists</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="reveal-on-scroll delay-200">
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="services.html">Eye Examination</a></li>
+                        <li><a href="frame-collection.html">Frame Collection</a></li>
+                        <li><a href="#">Contact Lenses</a></li>
+                        <li><a href="eye-test-booking.html">Book Test</a></li>
+                    </ul>
+                </div>
+                
+                <div class="reveal-on-scroll delay-300">
+                    <h4 class="footer-title">Newsletter</h4>
+                    <p class="text-sm text-muted" style="margin-bottom: 1rem;">Subscribe for updates and exclusive offers.</p>
+                    <form class="flex gap-4" style="flex-direction: column;">
+                        <input type="email" class="form-control" placeholder="Enter your email" required style="padding: 0.75rem; border: 1px solid var(--color-border); border-radius: 8px;">
+                        <button type="submit" class="btn btn-primary" style="padding: 0.75rem;">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom reveal-on-scroll">
+                <p>&copy; 2026 OpticVibe. All rights reserved.</p>
+                <div class="flex gap-4 text-sm">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
+

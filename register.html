@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - OpticVibe</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .auth-layout {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 500px;
+            padding: 3rem;
+            border-radius: var(--radius-lg);
+            z-index: 10;
+        }
+
+        .floating-toggles {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            display: flex;
+            gap: 1rem;
+            z-index: 20;
+        }
+
+        [dir="rtl"] .floating-toggles {
+            right: auto;
+            left: 2rem;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            width: 100%;
+            padding: 0.75rem;
+            margin-bottom: 0.75rem;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            color: var(--color-text-main);
+            font-weight: 500;
+            transition: all var(--transition-fast);
+        }
+
+        .social-btn:hover {
+            background: var(--color-bg-card);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 2rem 0;
+            color: var(--color-text-muted);
+            font-size: 0.875rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .divider:not(:empty)::before {
+            margin-right: 1rem;
+        }
+
+        .divider:not(:empty)::after {
+            margin-left: 1rem;
+        }
+    </style>
+</head>
+
+<body class="bg-aurora text-body">
+
+    <div class="floating-toggles">
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark Mode"><i data-lucide="moon"></i></button>
+        <button id="rtl-toggle" class="icon-btn" aria-label="Toggle RTL"><i data-lucide="arrow-right-left"></i></button>
+    </div>
+
+    <main class="auth-layout">
+        <div class="glass-card auth-card reveal-on-scroll">
+            <div class="text-center mb-8" style="margin-bottom: 2rem;">
+                <a href="index.html" class="logo justify-center mb-4" style="margin-bottom: 1rem;">
+                    <i data-lucide="eye" style="width: 32px; height: 32px;"></i>
+                    <span style="font-size: 2rem;">OpticVibe</span>
+                </a>
+                <p class="text-muted">Create your account to get started.</p>
+            </div>
+
+            <form>
+                <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group mb-0" style="grid-column: span 2;">
+                        <input type="text" class="form-control" placeholder=" " id="fullname" required
+                            style="border: 1px solid var(--color-border);">
+                        <label class="floating-label" for="fullname">Full Name</label>
+                    </div>
+                    <div class="form-group mb-0" style="grid-column: span 2;">
+                        <input type="email" class="form-control" placeholder=" " id="email" required
+                            style="border: 1px solid var(--color-border);">
+                        <label class="floating-label" for="email">Email</label>
+                    </div>
+                    <div class="form-group mb-0" style="grid-column: span 2;">
+                        <input type="tel" class="form-control" placeholder=" " id="phone" required
+                            style="border: 1px solid var(--color-border);">
+                        <label class="floating-label" for="phone">Phone Number</label>
+                    </div>
+                    <div class="form-group mb-0" style="grid-column: span 2; position: relative;">
+                        <input type="password" class="form-control" placeholder=" " id="password" required
+                            style="border: 1px solid var(--color-border);">
+                        <label class="floating-label" for="password">Enter Password</label>
+                        <button type="button" class="password-toggle"
+                            style="position: absolute; right: 1.25rem; top: 50%; transform: translateY(-50%); color: var(--color-text-muted);">
+                            <i data-lucide="eye-off"></i>
+                        </button>
+                    </div>
+                    <div class="form-group mb-0" style="grid-column: span 2; position: relative;">
+                        <input type="password" class="form-control" placeholder=" " id="confirm_password" required
+                            style="border: 1px solid var(--color-border);">
+                        <label class="floating-label" for="confirm_password">Confirm Password</label>
+                        <button type="button" class="password-toggle"
+                            style="position: absolute; right: 1.25rem; top: 50%; transform: translateY(-50%); color: var(--color-text-muted);">
+                            <i data-lucide="eye-off"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center mb-6" style="margin: 1.5rem 0; font-size: 0.875rem;">
+                    <label style="display: flex; align-items: flex-start; gap: 0.5rem; cursor: pointer;">
+                        <input type="checkbox"
+                            style="width: 16px; height: 16px; margin-top: 0.2rem; accent-color: var(--color-primary);"
+                            required>
+                        <span class="text-muted">I agree to the <a href="#" style="color: var(--color-primary);">Terms
+                                of Service</a> and <a href="#" style="color: var(--color-primary);">Privacy
+                                Policy</a>.</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 1.5rem;">Create
+                    Account</button>
+            </form>
+
+            <div class="divider">Or sign up with</div>
+
+            <div class="social-login">
+                <button class="social-btn" style="border: 1px solid var(--color-border);">
+                    <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google"
+                        style="width: 20px; height: 20px;">
+                    Google
+                </button>
+                <button class="social-btn" style="border: 1px solid var(--color-border);">
+                    <svg viewBox="0 0 384 512" style="width: 20px; height: 20px;" fill="currentColor">
+                        <path
+                            d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z" />
+                    </svg>
+                    Apple
+                </button>
+            </div>
+
+            <p class="text-center mt-6 text-sm" style="margin-top: 2rem;">
+                Already have an account? <a href="login.html"
+                    style="color: var(--color-primary); font-weight: 600;">Sign in</a>
+            </p>
+        </div>
+    </main>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggleButtons = document.querySelectorAll('.password-toggle');
+            
+            toggleButtons.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const input = this.parentElement.querySelector('input');
+                    const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+                    input.setAttribute('type', type);
+                    
+                    const icon = this.querySelector('i');
+                    if (type === 'text') {
+                        icon.setAttribute('data-lucide', 'eye');
+                    } else {
+                        icon.setAttribute('data-lucide', 'eye-off');
+                    }
+                    lucide.createIcons();
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
