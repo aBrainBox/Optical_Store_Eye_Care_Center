@@ -906,7 +906,7 @@ body.menu-open {
   transition: color 0.3s ease;
 }
 
-.footer a:hover, .footer-bottom a:hover {
+.footer a:not(.social-icon):hover, .footer-bottom a:hover {
   color: var(--color-primary);
 }
 
@@ -926,3 +926,19 @@ body.menu-open {
     margin: 1.5rem auto 0;
   }
 }
+
+/* Auth / Primary Links Hover */
+.link-primary {
+  color: var(--color-primary) !important;
+  transition: all var(--transition-fast);
+}
+.link-primary:hover {
+  color: var(--color-primary-dark) !important;
+  text-decoration: underline;
+}
+
+html.dark .link-primary:hover {
+  color: var(--color-primary-light) !important;
+}
+
+.gap-2 { gap: 0.5rem; }
