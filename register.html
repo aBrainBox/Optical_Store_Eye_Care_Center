@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register - OpticVibe</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="assets/css/style.css">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
@@ -25,7 +26,16 @@
             z-index: 10;
         }
 
-        .floating-toggles {
+        @media (max-width: 640px) {
+            .auth-layout {
+                padding: 1rem;
+            }
+            .auth-card {
+                padding: 1.25rem;
+            }
+        }
+
+        .responsive-toggles {
             position: absolute;
             top: 2rem;
             right: 2rem;
@@ -34,9 +44,22 @@
             z-index: 20;
         }
 
-        [dir="rtl"] .floating-toggles {
+        [dir="rtl"] .responsive-toggles {
             right: auto;
             left: 2rem;
+        }
+
+        @media (max-width: 640px) {
+            .responsive-toggles {
+                position: static;
+                justify-content: flex-end;
+                margin-bottom: 1rem;
+            }
+        }
+
+        [dir="rtl"] .password-toggle {
+            right: auto !important;
+            left: 1.25rem !important;
         }
 
         .social-btn {
@@ -89,13 +112,13 @@
 
 <body class="bg-aurora text-body">
 
-    <div class="floating-toggles">
-        <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark Mode"><i data-lucide="moon"></i></button>
-        <button id="rtl-toggle" class="icon-btn" aria-label="Toggle RTL"><i data-lucide="arrow-right-left"></i></button>
-    </div>
-
     <main class="auth-layout">
-        <div class="glass-card auth-card reveal-on-scroll">
+        <div style="width: 100%; max-width: 500px; display: flex; flex-direction: column;">
+            <div class="responsive-toggles">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark Mode"><i data-lucide="moon"></i></button>
+                <button id="rtl-toggle" class="icon-btn" aria-label="Toggle RTL"><i data-lucide="arrow-right-left"></i></button>
+            </div>
+            <div class="glass-card auth-card reveal-on-scroll" style="max-width: 100%; width: 100%;">
             <div class="text-center mb-8" style="margin-bottom: 2rem;">
                 <a href="index.html" class="logo justify-center mb-4" style="margin-bottom: 1rem;">
                     <i data-lucide="eye" style="width: 32px; height: 32px;"></i>
@@ -177,6 +200,7 @@
                 Already have an account? <a href="login.html"
                     style="color: var(--color-primary); font-weight: 600;">Sign in</a>
             </p>
+        </div>
         </div>
     </main>
 

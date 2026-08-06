@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - OpticVibe</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="assets/css/style.css">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
@@ -25,7 +26,20 @@
             z-index: 10;
         }
 
-        .floating-toggles {
+        @media (max-width: 640px) {
+            .auth-layout {
+                padding: 1rem;
+            }
+            .auth-card {
+                padding: 1.25rem;
+            }
+            .remember-row {
+                font-size: 0.75rem !important;
+                gap: 0.25rem;
+            }
+        }
+
+        .responsive-toggles {
             position: absolute;
             top: 2rem;
             right: 2rem;
@@ -34,9 +48,22 @@
             z-index: 20;
         }
 
-        [dir="rtl"] .floating-toggles {
+        [dir="rtl"] .responsive-toggles {
             right: auto;
             left: 2rem;
+        }
+
+        @media (max-width: 640px) {
+            .responsive-toggles {
+                position: static;
+                justify-content: flex-end;
+                margin-bottom: 1rem;
+            }
+        }
+
+        [dir="rtl"] .password-toggle {
+            right: auto !important;
+            left: 1.25rem !important;
         }
 
         .social-btn {
@@ -89,13 +116,13 @@
 
 <body class="bg-aurora text-body">
 
-    <div class="floating-toggles">
-        <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark Mode"><i data-lucide="moon"></i></button>
-        <button id="rtl-toggle" class="icon-btn" aria-label="Toggle RTL"><i data-lucide="arrow-right-left"></i></button>
-    </div>
-
     <main class="auth-layout">
-        <div class="glass-card auth-card reveal-on-scroll">
+        <div style="width: 100%; max-width: 480px; display: flex; flex-direction: column;">
+            <div class="responsive-toggles">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark Mode"><i data-lucide="moon"></i></button>
+                <button id="rtl-toggle" class="icon-btn" aria-label="Toggle RTL"><i data-lucide="arrow-right-left"></i></button>
+            </div>
+            <div class="glass-card auth-card reveal-on-scroll" style="max-width: 100%; width: 100%;">
             <div class="text-center mb-8" style="margin-bottom: 2rem;">
                 <a href="index.html" class="logo justify-center mb-4" style="margin-bottom: 1rem;">
                     <i data-lucide="eye" style="width: 32px; height: 32px;"></i>
@@ -120,12 +147,12 @@
                     </button>
                 </div>
 
-                <div class="flex justify-between items-center mb-6" style="margin-bottom: 1.5rem; font-size: 0.875rem;">
+                <div class="flex justify-between items-center mb-6 remember-row" style="margin-bottom: 1.5rem; font-size: 0.875rem;">
                     <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
                         <input type="checkbox" style="width: 16px; height: 16px; accent-color: var(--color-primary);">
-                        <span>Remember for 30 days</span>
+                        <span style="white-space: nowrap;">Remember for 30 days</span>
                     </label>
-                    <a href="#" style="color: var(--color-primary); font-weight: 500;">Forgot password?</a>
+                    <a href="#" style="color: var(--color-primary); font-weight: 500; white-space: nowrap;">Forgot password?</a>
                 </div>
 
                 <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 1.5rem;">Sign
@@ -153,6 +180,7 @@
                 Don't have an account? <a href="register.html"
                     style="color: var(--color-primary); font-weight: 600;">Sign up</a>
             </p>
+        </div>
         </div>
     </main>
 

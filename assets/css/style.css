@@ -154,6 +154,7 @@ button {
 .mb-4 { margin-bottom: 1rem; }
 .mb-6 { margin-bottom: 1.5rem; }
 .mb-8 { margin-bottom: 2rem; }
+.mb-10 { margin-bottom: 2.5rem; }
 .mb-12 { margin-bottom: 3rem; }
 .mt-6 { margin-top: 1.5rem; }
 /* Layout Utilities */
@@ -282,6 +283,19 @@ button {
 }
 
 .btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid currentColor;
+}
+
+.btn-outline:hover {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: white;
+  border-color: transparent;
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
@@ -526,7 +540,14 @@ button {
   font-weight: 600;
   margin-bottom: 1.5rem;
   font-family: var(--font-heading);
-  text-align: left !important;
+  text-align: start !important;
+}
+
+[dir="rtl"] .footer-title,
+[dir="rtl"] .footer-links,
+[dir="rtl"] .footer-grid p,
+[dir="rtl"] .footer-grid form {
+  text-align: right !important;
 }
 
 .footer-links {
@@ -877,5 +898,31 @@ body.menu-open {
   }
   .bespoke-card-inner {
     padding: 1.5rem !important;
+  }
+}
+
+/* Footer Link Hover */
+.footer a, .footer-bottom a {
+  transition: color 0.3s ease;
+}
+
+.footer a:hover, .footer-bottom a:hover {
+  color: var(--color-primary);
+}
+
+/* Diagnostic Floating Card */
+.diag-floating-card {
+  position: absolute;
+  bottom: -2rem;
+  left: -2rem;
+  z-index: 3;
+}
+
+@media (max-width: 1024px) {
+  .diag-floating-card {
+    position: relative;
+    bottom: 0;
+    left: 0;
+    margin: 1.5rem auto 0;
   }
 }

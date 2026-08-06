@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OpticVibe - Premium Eye Care Center & Optical Store</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <meta name="description" content="Award-winning eye care center and premium optical store offering designer frames, advanced lens technology, and comprehensive eye exams.">
     
     <!-- Open Graph Tags -->
@@ -16,6 +17,18 @@
     
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @media (max-width: 1024px) and (min-width: 641px) {
+            .home-grid-4 {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+        @media (max-width: 640px) {
+            .home-grid-4 {
+                grid-template-columns: 1fr !important;
+            }
+        }
+    </style>
 </head>
 <body class="bg-aurora text-body">
     
@@ -118,7 +131,7 @@
                     <a href="frame-collection.html" class="btn btn-secondary">View All Frames</a>
                 </div>
                 
-                <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+                <div class="grid home-grid-4" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
                     <!-- Card 1 -->
                     <div class="glass-card reveal-on-scroll delay-100" style="text-align: center; overflow: hidden; display: flex; flex-direction: column;">
                         <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&q=80&w=600" alt="Frame" style="height: 250px; object-fit: cover; width: 100%;">
@@ -167,14 +180,14 @@
                     <p class="text-muted">State-of-the-art diagnostic technology combined with expert clinical care.</p>
                 </div>
                 
-                <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+                <div class="grid home-grid-4" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
                     <!-- Service 1 -->
                     <div class="glass-card reveal-on-scroll delay-100" style="overflow: hidden; display: flex; flex-direction: column;">
                         <img src="assets/images/Digital Eye Exam.png" alt="Digital Eye Exam" style="width: 100%; height: 200px; object-fit: cover;">
-                        <div style="padding: 2.5rem; text-align: center;">
+                        <div style="padding: 2.5rem; text-align: center; display: flex; flex-direction: column; flex-grow: 1;">
                             <h3 class="text-h4 mb-2">Digital Eye Exam</h3>
-                            <p class="text-muted text-sm">Advanced 3D mapping of your eye for precise prescription.</p>
-                            <a href="services.html" class="flex items-center justify-center gap-2" style="color: var(--color-primary); margin-top: 1.5rem; font-weight: 500; justify-content: center;">
+                            <p class="text-muted text-sm" style="margin-bottom: 1.5rem;">Advanced 3D mapping of your eye for precise prescription.</p>
+                            <a href="services.html" class="flex items-center justify-center gap-2" style="color: var(--color-primary); margin-top: auto; font-weight: 500; justify-content: center;">
                                 Learn more <i data-lucide="arrow-right" style="width: 16px;"></i>
                             </a>
                         </div>
@@ -182,10 +195,10 @@
                     <!-- Service 2 -->
                     <div class="glass-card reveal-on-scroll delay-200" style="overflow: hidden; display: flex; flex-direction: column;">
                         <img src="assets/images/Contact Lens Fitting.png" alt="Contact Lens Fitting" style="width: 100%; height: 200px; object-fit: cover;">
-                        <div style="padding: 2.5rem; text-align: center;">
+                        <div style="padding: 2.5rem; text-align: center; display: flex; flex-direction: column; flex-grow: 1;">
                             <h3 class="text-h4 mb-2">Contact Lens Fitting</h3>
-                            <p class="text-muted text-sm">Specialized fittings for astigmatism, multifocal, and sensitive eyes.</p>
-                            <a href="services.html" class="flex items-center justify-center gap-2" style="color: var(--color-secondary); margin-top: 1.5rem; font-weight: 500; justify-content: center;">
+                            <p class="text-muted text-sm" style="margin-bottom: 1.5rem;">Specialized fittings for astigmatism, multifocal, and sensitive eyes.</p>
+                            <a href="services.html" class="flex items-center justify-center gap-2" style="color: var(--color-primary); margin-top: auto; font-weight: 500; justify-content: center;">
                                 Learn more <i data-lucide="arrow-right" style="width: 16px;"></i>
                             </a>
                         </div>
@@ -193,10 +206,10 @@
                     <!-- Service 3 -->
                     <div class="glass-card reveal-on-scroll delay-300" style="overflow: hidden; display: flex; flex-direction: column;">
                         <img src="assets/images/Glaucoma Screening.png" alt="Glaucoma Screening" style="width: 100%; height: 200px; object-fit: cover;">
-                        <div style="padding: 2.5rem; text-align: center;">
+                        <div style="padding: 2.5rem; text-align: center; display: flex; flex-direction: column; flex-grow: 1;">
                             <h3 class="text-h4 mb-2">Glaucoma Screening</h3>
-                            <p class="text-muted text-sm">Early detection using non-contact tonometry and OCT scans.</p>
-                            <a href="services.html" class="flex items-center justify-center gap-2" style="color: var(--color-accent); margin-top: 1.5rem; font-weight: 500; justify-content: center;">
+                            <p class="text-muted text-sm" style="margin-bottom: 1.5rem;">Early detection using non-contact tonometry and OCT scans.</p>
+                            <a href="services.html" class="flex items-center justify-center gap-2" style="color: var(--color-primary); margin-top: auto; font-weight: 500; justify-content: center;">
                                 Learn more <i data-lucide="arrow-right" style="width: 16px;"></i>
                             </a>
                         </div>
@@ -204,10 +217,10 @@
                     <!-- Service 4 -->
                     <div class="glass-card reveal-on-scroll delay-400" style="overflow: hidden; display: flex; flex-direction: column;">
                         <img src="assets/images/Dry Eye Treatment.png" alt="Dry Eye Treatment" style="width: 100%; height: 200px; object-fit: cover;">
-                        <div style="padding: 2.5rem; text-align: center;">
+                        <div style="padding: 2.5rem; text-align: center; display: flex; flex-direction: column; flex-grow: 1;">
                             <h3 class="text-h4 mb-2">Dry Eye Treatment</h3>
-                            <p class="text-muted text-sm">Comprehensive assessment and advanced therapies for dry eyes.</p>
-                            <a href="services.html" class="flex items-center justify-center gap-2" style="color: var(--color-primary); margin-top: 1.5rem; font-weight: 500; justify-content: center;">
+                            <p class="text-muted text-sm" style="margin-bottom: 1.5rem;">Comprehensive assessment and advanced therapies for dry eyes.</p>
+                            <a href="services.html" class="flex items-center justify-center gap-2" style="color: var(--color-primary); margin-top: auto; font-weight: 500; justify-content: center;">
                                 Learn more <i data-lucide="arrow-right" style="width: 16px;"></i>
                             </a>
                         </div>
@@ -378,7 +391,7 @@
                     <p class="text-muted">Maintain your vision with these daily practices.</p>
                 </div>
                 
-                <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+                <div class="grid home-grid-4" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
                     <div class="glass-card reveal-on-scroll" style="overflow: hidden;">
                         <img src="assets/images/The 20-20-20 Rule.png" alt="The 20-20-20 Rule" style="width: 100%; height: 200px; object-fit: cover;">
                         <div style="padding: 1.5rem;">
